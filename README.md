@@ -1,11 +1,33 @@
-# Cognition Grand Prix local simulator
+<h1 align="center">Cognition Grand Prix Simulator</h1>
+
+<p align="center">
+  <b>Put your driver on four public circuits before race day.</b><br>
+  <sub>Bundled maps · F1TENTH physics · CPU-rendered onboard camera</sub>
+</p>
+
+![An onboard view rendered by the local simulator at Spielberg](docs/readme/overview.jpg)
 
 Run a solo practice lap on the Austrian (Spielberg), British (Silverstone),
 Belgian (Spa), or Dutch (Zandvoort) circuit. The package includes the maps,
 F1TENTH vehicle physics and a CPU-rendered onboard RGB camera. No simulator
 assets are downloaded at runtime.
 
-## Install and drive
+## ▍The demo
+
+![Actual onboard RGB frames from the simulator's Spielberg teacher rollout](docs/readme/demo.gif)
+
+This is the CPU camera output from a local teacher rollout. It is not the competition's Godot feed or a qualifying run.
+
+```mermaid
+flowchart LR
+    A["Bundled circuit and start pose"] --> B["F1TENTH physics"]
+    B --> C["RGB camera and speed"]
+    C --> D["Local policy"]
+    D -->|"Steering and target speed"| B
+    B --> E["Lap summary"]
+```
+
+## ▍Install and drive
 
 Use Python 3.10–3.13. In a terminal:
 
